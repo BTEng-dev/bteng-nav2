@@ -145,10 +145,10 @@ def test_dry_run_builds_every_example_tree(capsys):
 
 def test_dry_run_reports_a_broken_tree_without_aborting(tmp_path, capsys):
     (tmp_path / "01_good.xml").write_text(
-        '<BTEng format_version="1.0" main_tree_to_execute="main">'
-        '<Tree ID="main"><NavigateToPose name="go" goal_pose="{goal_pose}"/></Tree></BTEng>'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">'
+        '<BehaviorTree ID="main"><NavigateToPose name="go" goal_pose="{goal_pose}"/></BehaviorTree></root>'
     )
-    (tmp_path / "02_bad.xml").write_text("<BTEng><Tree ID='main'><NoSuchNode/></Tree></BTEng>")
+    (tmp_path / "02_bad.xml").write_text("<root><BehaviorTree ID='main'><NoSuchNode/></BehaviorTree></root>")
     assert runtime.run_trees([tmp_path], PARAMS, dry_run=True, pretty=False) == 1
     out = capsys.readouterr().out
     assert "01_good.xml" in out and "02_bad.xml" in out
@@ -249,7 +249,7 @@ def test_run_one_cleans_up_after_a_failing_tree(monkeypatch, cfg):
 
 def test_run_one_turns_a_build_error_into_failure(monkeypatch, cfg, tmp_path):
     bad = tmp_path / "bad.xml"
-    bad.write_text("<BTEng><Tree ID='main'><NoSuchNode/></Tree></BTEng>")
+    bad.write_text("<root><BehaviorTree ID='main'><NoSuchNode/></BehaviorTree></root>")
     called = []
     monkeypatch.setattr(runtime, "_build_executor", lambda *a, **kw: called.append(1))
     assert runtime.run_one(bad, cfg, {}, 5.0, False, _FakeRosNode()) == NodeStatus.FAILURE

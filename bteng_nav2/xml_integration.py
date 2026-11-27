@@ -274,7 +274,7 @@ def load_tree(
     path:
         Path to the ``.xml`` file in BTEng XML format.
     tree_id:
-        If the file contains multiple ``<Tree ID="...">`` elements, specify
+        If the file contains multiple ``<BehaviorTree ID="...">`` elements, specify
         which one to build.  Defaults to the first (or the one marked by
         ``main_tree_to_execute``).
     blackboard:

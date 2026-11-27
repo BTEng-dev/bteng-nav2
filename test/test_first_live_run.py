@@ -150,11 +150,11 @@ def test_dry_run_validates_ports(tmp_path, capsys):
     tree = tmp_path / "unbound.xml"
     tree.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<BTEng format_version="1.0" main_tree_to_execute="main">\n'
-        '  <Tree ID="main">\n'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">\n'
+        '  <BehaviorTree ID="main">\n'
         '    <ComputePathThroughPoses name="plan" path="{path}" />\n'
-        "  </Tree>\n"
-        "</BTEng>\n",
+        "  </BehaviorTree>\n"
+        "</root>\n",
         encoding="utf-8",
     )
     params = tmp_path / "params.yaml"
@@ -194,15 +194,15 @@ def test_a_literal_number_in_xml_reaches_the_node_as_a_number(tmp_path):
     tree = tmp_path / "literals.xml"
     tree.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<BTEng format_version="1.0" main_tree_to_execute="main">\n'
-        '  <Tree ID="main">\n'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">\n'
+        '  <BehaviorTree ID="main">\n'
         '    <Sequence name="s">\n'
         '      <ManageLifecycleNodes name="startup" command="0" />\n'
         '      <BackUp name="back" backup_dist="0.30" time_allowance="7" />\n'
         '      <Wait name="pause" wait_duration="3" />\n'
         "    </Sequence>\n"
-        "  </Tree>\n"
-        "</BTEng>\n",
+        "  </BehaviorTree>\n"
+        "</root>\n",
         encoding="utf-8",
     )
     root = load_tree(tree, blackboard=Blackboard())
@@ -224,12 +224,12 @@ def test_a_string_port_is_left_alone(tmp_path):
     tree = tmp_path / "strings.xml"
     tree.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<BTEng format_version="1.0" main_tree_to_execute="main">\n'
-        '  <Tree ID="main">\n'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">\n'
+        '  <BehaviorTree ID="main">\n'
         '    <ComputePathToPose name="plan" goal_pose="{goal}" planner_id="GridBased"\n'
         '                       action_name="/planner_b/compute_path_to_pose" />\n'
-        "  </Tree>\n"
-        "</BTEng>\n",
+        "  </BehaviorTree>\n"
+        "</root>\n",
         encoding="utf-8",
     )
     bb = Blackboard()
@@ -247,11 +247,11 @@ def test_a_number_that_will_not_parse_fails_at_build_naming_the_port(tmp_path):
     tree = tmp_path / "typo.xml"
     tree.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<BTEng format_version="1.0" main_tree_to_execute="main">\n'
-        '  <Tree ID="main">\n'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">\n'
+        '  <BehaviorTree ID="main">\n'
         '    <BackUp name="back" backup_dist="0.3m" />\n'
-        "  </Tree>\n"
-        "</BTEng>\n",
+        "  </BehaviorTree>\n"
+        "</root>\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError) as err:
@@ -294,11 +294,11 @@ def test_required_numeric_ports_declare_their_type(tmp_path):
     tree = tmp_path / "drive.xml"
     tree.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<BTEng format_version="1.0" main_tree_to_execute="main">\n'
-        '  <Tree ID="main">\n'
+        '<root BTEng_format="1.0" main_tree_to_execute="main">\n'
+        '  <BehaviorTree ID="main">\n'
         '    <DriveOnHeading name="d" dist_to_travel="0.5" speed="0.1" />\n'
-        "  </Tree>\n"
-        "</BTEng>\n",
+        "  </BehaviorTree>\n"
+        "</root>\n",
         encoding="utf-8",
     )
     node = load_tree(tree, blackboard=Blackboard())

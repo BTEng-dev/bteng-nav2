@@ -10,8 +10,8 @@
   would check it once and then stop looking.  Inverter turns "battery is low"
   into the guard "battery is not low".
 -->
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <ReactiveSequence name="patrol_while_charged">
 
       <Inverter name="not_low">
@@ -23,5 +23,5 @@
                             result="{patrol_result}" />
 
     </ReactiveSequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>

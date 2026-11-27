@@ -47,8 +47,8 @@ blackboard:
 
 ```xml
 <!-- trees/navigate.xml -->
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Fallback name="navigate_with_recovery">
       <NavigateToPose name="attempt" goal_pose="{goal_pose}" result="{nav_result}" />
       <Sequence name="recover_and_retry">
@@ -57,8 +57,8 @@ blackboard:
         <NavigateToPose name="retry" goal_pose="{goal_pose}" />
       </Sequence>
     </Fallback>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 ```
 
 ```bash

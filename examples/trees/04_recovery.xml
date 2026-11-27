@@ -9,8 +9,8 @@
   is never touched on a clean run.  Retry wraps the second attempt: two goes at
   the goal after the costmap has been cleared and the robot has backed off.
 -->
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Fallback name="navigate_with_recovery">
 
       <NavigateToPose name="attempt"
@@ -25,13 +25,13 @@
                 backup_speed="{backup_speed}" />
         <Spin name="look_around" target_yaw="{target_yaw}" />
 
-        <Retry name="retry_twice" num_attempts="2">
+        <RetryUntilSuccessful name="retry_twice" num_attempts="2">
           <NavigateToPose name="retry"
                           goal_pose="{goal_pose}"
                           result="{retry_result}" />
-        </Retry>
+        </RetryUntilSuccessful>
       </Sequence>
 
     </Fallback>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>

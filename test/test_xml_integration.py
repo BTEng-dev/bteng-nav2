@@ -23,8 +23,8 @@ from bteng_nav2.xml_integration import (
 # ---------------------------------------------------------------------------
 
 TREE_XML = """<?xml version="1.0"?>
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Sequence name="root">
       <Inverter>
         <IsBatteryLow low_threshold="0.25"/>
@@ -34,8 +34,8 @@ TREE_XML = """<?xml version="1.0"?>
         <SpinNode spin_dist="1.57"/>
       </Fallback>
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
 
@@ -154,14 +154,14 @@ class TestRegisterNodes:
 
     def test_blackboard_builtins_usable_as_xml_tags(self, tmp_path, fresh_factory):
         xml = """<?xml version="1.0"?>
-<BTEng format_version="1.0">
-  <Tree ID="main">
+<root BTEng_format="1.0">
+  <BehaviorTree ID="main">
     <Sequence name="root">
       <SetBlackboard key="counter" value="1"/>
       <CheckBlackboard key="counter"/>
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
         from bteng.nodes.leaf.builtins import CheckBlackboard, SetBlackboard
 
@@ -224,18 +224,18 @@ class TestLoadTree:
 
     def test_tree_id_selects_named_tree(self, tmp_path, fresh_factory):
         xml = """<?xml version="1.0"?>
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Sequence name="main_root">
       <Wait wait_duration="1.0"/>
     </Sequence>
-  </Tree>
-  <Tree ID="recovery">
+  </BehaviorTree>
+  <BehaviorTree ID="recovery">
     <Fallback name="recovery_root">
       <ClearLocalCostmap/>
     </Fallback>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
         from bteng_nav2 import ClearLocalCostmapNode
 
@@ -259,13 +259,13 @@ class TestLoadTree:
 # ---------------------------------------------------------------------------
 
 COMPUTE_XML = """<?xml version="1.0"?>
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Sequence name="root">
       <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
 
@@ -311,19 +311,19 @@ class TestLoadTreePortDirections:
 
     def test_tree_nodes_model_in_file_overrides_seeded_direction(self, tmp_path, fresh_factory):
         xml = """<?xml version="1.0"?>
-<BTEng format_version="1.0" main_tree_to_execute="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
   <TreeNodesModel>
     <Action ID="ComputePathToPose">
       <input_port name="goal"/>
       <input_port name="path"/>
     </Action>
   </TreeNodesModel>
-  <Tree ID="main">
+  <BehaviorTree ID="main">
     <Sequence name="root">
       <ComputePathToPose goal="{goal}" path="{path}"/>
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
         root = load_tree(_write_tree(tmp_path, xml), factory=fresh_factory)
         node = root.get_children()[0]

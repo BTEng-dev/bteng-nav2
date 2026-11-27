@@ -70,8 +70,8 @@ unchanged.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Fallback name="navigate_with_recovery">
 
       <NavigateToPose name="attempt" goal_pose="{goal_pose}" result="{nav_result}" />
@@ -83,13 +83,13 @@ unchanged.
       </Sequence>
 
     </Fallback>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 ```
 
 `attr="{key}"` is a blackboard reference; `attr="value"` is a static value. Control nodes
-(`Sequence`, `Fallback`, `Parallel`, `ReactiveSequence`, …) and decorators (`Inverter`, `Retry`,
-`Timeout`, `RateController`, `ForceSuccess`, `ForceFailure`) come from BTEng itself.
+(`Sequence`, `Fallback`, `Parallel`, `ReactiveSequence`, …) and decorators (`Inverter`, `RetryUntilSuccessful`,
+`Timeout` (milliseconds), `RateController`, `ForceSuccess`, `ForceFailure`) come from BTEng itself.
 `SetBlackboard` and `CheckBlackboard` are registered for you — BTEng ships them but does not
 auto-register them as XML tags.
 

@@ -12,8 +12,8 @@
   for the constants).  Timeout msec="120000" bounds the driving phase itself, on
   top of the per-tree timeout that bounds the whole run.
 -->
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Sequence name="bringup_and_go">
 
       <ManageLifecycleNodes name="startup"
@@ -22,7 +22,7 @@
 
       <SetInitialPose name="localize" initial_pose="{initial_pose}" />
 
-      <Timeout name="drive_budget" msec="120000">
+      <Timeout name="drive_budget" duration="120000">
         <Fallback name="navigate_with_recovery">
 
           <NavigateToPose name="attempt"
@@ -41,5 +41,5 @@
       </Timeout>
 
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
