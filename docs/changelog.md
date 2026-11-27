@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — unreleased
+
+### Changed
+
+- **Version 0.4.0, in step with bteng 0.4.0.** The BTEng Python packages now share
+  their first two version numbers: 0.4.x of any of them works with 0.4.x of the others.
+  The last number stays per package, for fixes that touch only one.
+- **Requires `bteng>=0.4.0,<0.5` and `bteng-ros2>=0.4.0,<0.5`.** bteng 0.4 refuses the old XML format, and 0.3 cannot read
+  the new one, so the floor and the ceiling are both real.
+- **Trees use BTEng XML format 1.0** (BehaviorTree.CPP names): `<BTEng>` → `<root BTEng_format="1.0">`, `<Tree>` → `<BehaviorTree>`, `<Retry>` → `<RetryUntilSuccessful>` in `04_recovery.xml`; `Timeout msec="120000"` → `duration="120000"` (same milliseconds) in `05_full_autonomy.xml`.
+  Tree logic is unchanged. **`Timeout` is now in milliseconds**; see bteng's
+  `docs/reference/xml.md` for the full conversion table.
+
 ## 0.2.0 — 2026-10-11
 
 ### Changed

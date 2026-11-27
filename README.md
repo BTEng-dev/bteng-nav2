@@ -7,7 +7,7 @@
 [![PyPI](https://img.shields.io/pypi/v/bteng-nav2)](https://pypi.org/project/bteng-nav2/)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-green)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.4.0-green)](pyproject.toml)
 [![bteng](https://img.shields.io/badge/bteng-%3E%3D0.3.2-blue)](https://pypi.org/project/bteng/)
 [![bteng-ros2](https://img.shields.io/badge/bteng--ros2-%3E%3D0.3.0-blue)](https://pypi.org/project/bteng-ros2/)
 

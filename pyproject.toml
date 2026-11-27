@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bteng-nav2"
-version = "0.2.0"
+version = "0.4.0"
 description = "Nav2 behavior tree nodes for the BTEng engine"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
-    "bteng>=0.3.2",        # first release requiring Python 3.12; behaviour floor is 0.3.1
-    "bteng-ros2>=0.3.0",   # likewise; behaviour floor is 0.2.3 (endpoint ports)
+    "bteng>=0.4.0,<0.5",        # 0.4 reads XML format 1.0; <0.5 guards the next breaking change
+    "bteng-ros2>=0.4.0,<0.5",   # same version line as bteng
     "pyyaml>=5.4",
 ]
 authors = [
