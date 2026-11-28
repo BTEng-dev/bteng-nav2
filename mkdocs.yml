@@ -1,7 +1,7 @@
 site_name: bteng-nav2
 site_description: Nav2 behavior tree nodes for the BTEng engine
-repo_url: https://github.com/mdirzpr/BTEng_nav2
-repo_name: mdirzpr/BTEng_nav2
+repo_url: https://github.com/BTEng-dev/bteng-nav2
+repo_name: BTEng-dev/bteng-nav2
 edit_uri: edit/main/docs/
 
 theme:

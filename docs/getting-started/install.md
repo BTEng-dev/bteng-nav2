@@ -76,8 +76,8 @@ pip install bteng-nav2
 If you are contributing to bteng-nav2 or want to run the test suite:
 
 ```bash
-git clone https://github.com/mdirzpr/BTEng_nav2.git
-cd BTEng_nav2
+git clone https://github.com/BTEng-dev/bteng-nav2.git
+cd bteng-nav2
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 
@@ -93,12 +93,12 @@ The test suite runs without a live ROS 2 instance. The bundled `conftest.py` stu
 
 ```bash
 # Full test suite
-pytest tests/ -v
+pytest test/ -v
 
 # Individual files
-pytest tests/test_actions.py
-pytest tests/test_services.py
-pytest tests/test_conditions.py
+pytest test/test_actions.py
+pytest test/test_services.py
+pytest test/test_conditions.py
 ```
 
 All tests should pass with or without ROS 2 installed.

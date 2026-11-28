@@ -152,7 +152,7 @@ if __name__ == "__main__":
 ## How to run
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash   # or kilted / rolling
 python3 examples/04_recovery_tree.py
 ```
 

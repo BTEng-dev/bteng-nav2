@@ -97,7 +97,7 @@ if __name__ == "__main__":
 With ROS 2 sourced and a Nav2 stack running:
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash   # or kilted / rolling
 python3 examples/01_navigate_to_pose.py
 ```
 

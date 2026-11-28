@@ -157,7 +157,7 @@ See [Running from the CLI](../guide/cli.md).
 
 | Mistake | Fix |
 |---------|-----|
-| Forgetting to source ROS 2 before running | `source /opt/ros/humble/setup.bash` |
+| Forgetting to source ROS 2 before running | `source /opt/ros/jazzy/setup.bash` (or `kilted` / `rolling`) |
 | Passing a `PoseStamped` with an empty `frame_id` | Always set `pose.header.frame_id` — Nav2 requires a valid TF frame |
 | No Nav2 stack running | Start Nav2 before executing the tree; the action server must be available |
 | `Tree(root=node)` | `Tree` takes metadata first: `Tree(TreeMetadata(id="…"), node)` |

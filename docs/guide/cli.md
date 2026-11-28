@@ -12,7 +12,7 @@ bteng-nav2 nodes                                      # list the XML tags
 ```
 
 A project layout ends up looking like this — the same shape as a
-[bteng-opcua](https://github.com/mdirzpr/BTEng_opcua) project:
+[bteng-opcua](https://github.com/BTEng-dev/bteng-opcua) project:
 
 | Path | Written by | Purpose |
 |---|---|---|

@@ -9,7 +9,7 @@
   (the "timeout" flag) to about 180.
 
   command="0" is ManageLifecycleNodes STARTUP (see bteng_nav2.services.lifecycle
-  for the constants).  Timeout msec="120000" bounds the driving phase itself, on
+  for the constants).  Timeout duration="120000" (ms) bounds the driving phase itself, on
   top of the per-tree timeout that bounds the whole run.
 -->
 <root BTEng_format="1.0" main_tree_to_execute="main">

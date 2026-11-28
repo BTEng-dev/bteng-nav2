@@ -44,7 +44,7 @@ pip install bteng-nav2
 With ROS 2 sourced in your environment:
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash   # or kilted / rolling
 pip install bteng-nav2
 ```
 

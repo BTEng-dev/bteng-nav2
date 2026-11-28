@@ -37,14 +37,14 @@ Verbose run:
 
 ```bash
 # From the repository root
-pytest tests/ -v
+pytest test/ -v
 ```
 
 Run a single file:
 
 ```bash
-pytest tests/test_actions.py -v
-pytest tests/test_conditions.py -v
+pytest test/test_actions.py -v
+pytest test/test_conditions.py -v
 ```
 
 Tests that exercise action or service nodes construct nodes directly and call `on_start()` and `make_goal()` or `make_request()` without spinning an executor, because the stub `ActionClient` and `ServiceClient` return dummy futures.
