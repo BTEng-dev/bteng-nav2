@@ -129,17 +129,18 @@ test is green and the usual cause is a venv that cannot see the apt-installed `r
 
 ## Dependencies
 
-`bteng>=0.3.2`, `bteng-ros2>=0.3.0`, `pyyaml`. Both are on `BTEng-dev` `main`.
+`bteng>=0.4.0,<0.5`, `bteng-ros2>=0.4.0,<0.5`, `pyyaml`. All are on PyPI; the BTEng
+Python packages share their first two version numbers (0.4.x works with 0.4.x).
 
-The *behaviour* floors are a release lower and unchanged: `bteng` 0.3.1 (the engine audit
-release: the `tick()` contract, Parallel thresholds, reactive guards) and `bteng-ros2` 0.2.3
-(needs `RosBTExecutor.run()`, its `ros_node=` kwarg, the server-discovery wait -- without that
-last one every service node here fails on its first tick against a real graph, because DDS
-discovery has not finished when the client is made -- and the endpoint ports). The declared
-floors sit one release above because 0.3.2 and 0.3.0 are the first of each to require Python
-3.12. Do not lower them back to the behaviour floors: `pip install bteng-ros2` then resolves
-to 0.2.4 on a 3.10/3.11 interpreter and the package is silently tested against a different
-engine than it ships against.
+0.4.0 is a hard floor: the example trees are in BTEng XML format 1.0
+(`<root BTEng_format="1.0">`, `<BehaviorTree>`, `Timeout duration` in milliseconds), which
+older cores refuse. The `<0.5` ceiling keeps the next breaking change out. Below that sit the
+older *behaviour* floors, still true: `bteng` 0.3.1 (the `tick()` contract, Parallel
+thresholds, reactive guards) and `bteng-ros2` 0.2.3 (`RosBTExecutor.run()`, its `ros_node=`
+kwarg, the server-discovery wait -- without that last one every service node here fails on its
+first tick against a real graph, because DDS discovery has not finished when the client is
+made -- and the endpoint ports). Do not lower the pins: `pip install bteng-ros2` would then
+resolve to an old release on a 3.10/3.11 interpreter, or to a core that cannot read the trees.
 
 **Python 3.12, so Humble and Iron are out.** Both are Python 3.10. Jazzy onward only. This
 was a deliberate call on 2026-08-30 -- consistency with the engine over LTS reach -- not an
