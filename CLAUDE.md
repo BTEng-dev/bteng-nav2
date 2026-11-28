@@ -57,7 +57,7 @@ application Python**, the same way a bteng_opcua project needs none. Docs: `docs
 `test/conftest.py` stubs rclpy and every message package at import time.
 
 ```bash
-.venv/bin/python -m pytest test -q          # 481 passed, 14 skipped (2026-07-29, v0.2.0)
+.venv/bin/python -m pytest test -q          # 495 passed (2026-11-28, v0.4.0)
 .venv/bin/python -m ruff check bteng_nav2 test    # clean over bteng_nav2/
 ```
 

@@ -64,6 +64,7 @@ def _build(cls):
     node._init_service_client = MagicMock()
     node.send_goal = MagicMock()
     node.call_service = MagicMock()
+    node.service_is_ready = MagicMock(return_value=True)
     node.action_status = MagicMock(return_value=NodeStatus.RUNNING)
     node.service_status = MagicMock(return_value=NodeStatus.RUNNING)
     node.set_output = MagicMock()

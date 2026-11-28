@@ -13,6 +13,13 @@
   Tree logic is unchanged. **`Timeout` is now in milliseconds**; see bteng's
   `docs/reference/xml.md` for the full conversion table.
 
+### Fixed
+
+- **`test_start_contract.py` now tests the 14 service-based nodes.** It mocked the action
+  readiness probe but not `service_is_ready()`, so every service node raised before
+  returning and was skipped as "needs a typed message". The suite is now 495 passed,
+  0 skipped (was 481 passed, 14 skipped). Test-only; no package code changed.
+
 ## 0.2.0 — 2026-10-11
 
 ### Changed
