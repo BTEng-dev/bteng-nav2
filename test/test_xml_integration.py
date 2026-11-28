@@ -146,8 +146,7 @@ class TestRegisterNodes:
             assert type(factory.create_leaf(tag, "probe", NodeConfig())) is cls
 
     def test_blackboard_builtins_become_available(self, fresh_factory):
-        assert not fresh_factory.is_registered("SetBlackboard")
-        assert not fresh_factory.is_registered("CheckBlackboard")
+        # bteng >= 0.4 registers these itself; register_nodes() must leave them usable.
         register_nodes(fresh_factory)
         assert fresh_factory.is_registered("SetBlackboard")
         assert fresh_factory.is_registered("CheckBlackboard")
@@ -176,7 +175,6 @@ class TestRegisterNodes:
         assert fresh_factory.is_registered("NavigateToPose")
         for tag, _cls in BTENG_NODES:
             assert not singleton.is_registered(tag), f"{tag} leaked into the singleton"
-        assert not singleton.is_registered("SetBlackboard")
 
 
 # ---------------------------------------------------------------------------

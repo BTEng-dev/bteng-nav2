@@ -88,10 +88,10 @@ unchanged.
 ```
 
 `attr="{key}"` is a blackboard reference; `attr="value"` is a static value. Control nodes
-(`Sequence`, `Fallback`, `Parallel`, `ReactiveSequence`, …) and decorators (`Inverter`, `RetryUntilSuccessful`,
-`Timeout` (milliseconds), `RateController`, `ForceSuccess`, `ForceFailure`) come from BTEng itself.
-`SetBlackboard` and `CheckBlackboard` are registered for you — BTEng ships them but does not
-auto-register them as XML tags.
+(`Sequence`, `Fallback`, `Parallel`, `SequenceWithMemory`, `IfThenElse`, …), decorators
+(`Inverter`, `RetryUntilSuccessful`, `Repeat`, `Timeout` and `Delay` (milliseconds), `RunOnce`, …)
+and the leaves `AlwaysSuccess`, `AlwaysFailure`, `Sleep`, `SetBlackboard` and `CheckBlackboard`
+come from BTEng itself (bteng 0.4+ registers them all).
 
 ### Tag names
 
