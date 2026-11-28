@@ -24,7 +24,16 @@ All stub classes have the same attribute structure as the real messages but cont
 
 ## Running pytest offline
 
-With the stubs in place, run the full test suite without sourcing ROS 2:
+With the stubs in place, run the full test suite without sourcing ROS 2. A plain virtual
+environment is enough:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+Verbose run:
 
 ```bash
 # From the repository root

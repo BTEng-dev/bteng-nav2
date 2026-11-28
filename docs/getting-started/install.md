@@ -1,6 +1,23 @@
 # Installation
 
-bteng-nav2 requires **Python 3.10 or newer** and a sourced **ROS 2 Humble, Iron, or Jazzy** workspace.
+bteng-nav2 requires **Python ≥ 3.12** and a sourced **ROS 2 Jazzy, Kilted, or Rolling** workspace.
+
+> [!IMPORTANT]
+> Python ≥ 3.12, so **Humble and Iron are not supported** — both ship Python 3.10.
+> Jazzy onward (Ubuntu 24.04, Python 3.12) is the supported range.
+> Humble users pin `bteng-nav2==0.2.4`, which runs on `bteng` 0.3.1.
+
+## Requirements
+
+- Python ≥ 3.12
+- ROS 2 Jazzy / Kilted / Rolling
+- `bteng>=0.4.0,<0.5`
+- `bteng-ros2>=0.4.0,<0.5`
+- `pyyaml>=5.4`
+- Nav2 (`nav2_msgs`, `nav_msgs`, `sensor_msgs`, `geometry_msgs`)
+
+`bteng`, `bteng-ros2` and `pyyaml` are pulled in by `pip`; ROS 2 and the Nav2 message packages come
+from your ROS installation.
 
 ---
 
@@ -9,8 +26,7 @@ bteng-nav2 requires **Python 3.10 or newer** and a sourced **ROS 2 Humble, Iron,
 Install and source ROS 2 before installing bteng-nav2. The package imports `rclpy`, `nav2_msgs`, and other ROS 2 Python packages at runtime, so those must be on your `PYTHONPATH`.
 
 ```bash
-# Humble example — adjust the distro name as needed
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash   # or kilted / rolling
 ```
 
 Verify the ROS environment is active:
@@ -29,10 +45,9 @@ With ROS 2 sourced:
 pip install bteng-nav2
 ```
 
-This pulls in `bteng >= 0.3.1` and `bteng-ros2 >= 0.2.3`. Both pins are load-bearing rather than
-cosmetic: `bteng-ros2` 0.2.3 provides `RosBTExecutor.run()`, its `ros_node=` argument, the
-server-discovery wait every service node needs on a real graph, and the endpoint ports described in
-[Retargeting endpoints](../guide/endpoints.md).
+This pulls in `bteng>=0.4.0,<0.5` and `bteng-ros2>=0.4.0,<0.5`. Both bounds are real: bteng 0.4
+refuses the old XML format and 0.3 cannot read the new one (BTEng XML format 1.0), and `<0.5` guards
+the next breaking change. See the [changelog](../changelog.md) for how the floors moved.
 
 Verify the install:
 
@@ -94,9 +109,9 @@ All tests should pass with or without ROS 2 installed.
 
 | Problem | Fix |
 |---------|-----|
-| `ModuleNotFoundError: No module named 'rclpy'` | Source your ROS 2 workspace: `source /opt/ros/humble/setup.bash` |
+| `ModuleNotFoundError: No module named 'rclpy'` | Source your ROS 2 workspace: `source /opt/ros/jazzy/setup.bash` |
 | `ModuleNotFoundError: No module named 'bteng_nav2'` | Activate the virtual environment: `source .venv/bin/activate` |
-| `ModuleNotFoundError: No module named 'nav2_msgs'` | Install the Nav2 packages for your distro: `sudo apt install ros-humble-nav2-msgs` |
+| `ModuleNotFoundError: No module named 'nav2_msgs'` | Install the Nav2 packages for your distro: `sudo apt install ros-jazzy-nav2-msgs` |
 | Old version after `pip install` | Run `pip install --upgrade bteng-nav2` |
 
 Next: [Quick Start](quickstart.md).

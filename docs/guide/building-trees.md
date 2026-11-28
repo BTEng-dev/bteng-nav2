@@ -148,6 +148,20 @@ nodes then need no `ros_node=` at construction either.
 
 ---
 
+## How the nodes are built
+
+`bteng-nav2` follows the same mixin pattern as `bteng-ros2`:
+
+- **Action nodes** subclass `RosActionNode` and implement `make_goal()`. All nav2 action lifecycle (send, poll, cancel) is handled.
+- **Service nodes** subclass `RosServiceNode` and implement `make_request()`. Response handling goes in `on_response()`.
+- **Condition nodes** subclass `RosConditionNode` and implement `evaluate(msg)`. Subscriptions are created lazily on the first tick.
+- **Publisher nodes** mix `RosTopicMixin` with `ActionNode`. Publishers are created lazily and reused.
+
+All ROS message imports are **lazy** (inside methods), so the package imports cleanly without a ROS
+installation — enabling unit testing via standard `pytest` (see [Testing Without ROS](testing.md)).
+
+---
+
 ## Adding custom nodes
 
 bteng-nav2 nodes are regular bteng nodes. Mix them with any custom `ActionNode`, `ConditionNode`, or `StatefulActionNode`:
